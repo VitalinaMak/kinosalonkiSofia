@@ -195,7 +195,9 @@
             ";
             $stmt = $pdo->prepare($sql);
             $stmt->execute(['user_id' => $userID]);
-
+            
+            /* prepare statement for retrieving event information */
+            $event_info = $pdo->prepare("SELECT * FROM events WHERE id = ?;");
             
 
             $seatList ="";  //list of seat numbers
@@ -221,6 +223,15 @@
                     $ageLimit = $row['age_limit'];  //if the event has age limitetion, assign it to variable; otherwise leave it empty
                 }
                 
+                /* retrieve event information for the current event*/
+                $eventID = $row['event_id'];
+                $event_info->execute([$eventID]);
+                /* save data into variables */
+                while ($eventRow = $event_info->fetch(PDO::FETCH_ASSOC)) {
+                    $eventName = $eventRow['event_name'];
+                    $location = $eventRow['location'];
+                    $ageLimit = $eventRow['age_limit'];
+                }
                 
             
                 echo <<<HTML
@@ -235,15 +246,15 @@
                         </p>
                         <!-- ROW 2 -->
                         <p class="eventname">
-                            {$row['event_name']}
-                            <data class="age" value="{$row['age_limit']}">{$ageLimit}</data>
+                            {$eventName}
+                            <data class="age" value="{$ageLimit}">{$ageLimit}</data>
                         </p>
                         <!-- ROW 3 -->
                         <p class="icon-adress">
                             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 0 24 24" width="24px" fill="#1f1f1f">
                                 <path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.92 16.21 7 11.85 7 9z"/><circle cx="12" cy="9" r="2.5"/>
                             </svg> 
-                            {$row['location']}
+                            {$location}
                         </p>                        
                     </div>
                     <div class="change">
