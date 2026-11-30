@@ -15,7 +15,13 @@
     <!-- PREVIOUS php: -->
     <div class="day">
       <?php 
-        $date = date('d. F Y');  //gets current date
+        $date = date('d.m.Y');  //gets current date. Old version with a month as a word: $date = date('d. F Y');
+
+        /* attempt to change date language to Finnish. It needs some extensions to be installed in xampp */
+        /* $fmt = new \IntlDateFormatter('it_IT', NULL, NULL);
+        $fmt->setPattern('d MMMM yyyy HH:mm');
+        echo $fmt->format(new \DateTime()); */
+
         echo "<h2> Tapahtumat tänään, $date</h2>";
         $date = date('Y-m-d');   //different date format for using in sql-query
       ?>

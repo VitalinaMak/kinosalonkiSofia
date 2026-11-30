@@ -7,13 +7,13 @@
     /* form handling */
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-        /* check if the entered passwords match */
-        $password = $_POST['password'];
+        /* check if the entered passwords match -- NOT IN USE!*/
+        /* $password = $_POST['password'];
         $passwordRepeat = $_POST['repeat-password'];
         if ($password !== $passwordRepeat) {
             echo "Salasanat eivät täsmää!!";
             exit;
-        }
+        } */
 
         $username = trim($_POST['name']);
         $email = trim($_POST['email']);
@@ -33,7 +33,7 @@
             $stmt = $pdo->prepare("INSERT INTO users (email, username, password_hash) VALUES (?, ?, ?);");
 
             if ($stmt->execute([$email, $username, $hashedPassword])) {
-                header("Location: ../account.php");
+                header("Location: ../USER/account.php");
                 exit;
             } else {
                 echo "Error creating account.";

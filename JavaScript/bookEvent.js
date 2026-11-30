@@ -90,10 +90,10 @@ document.addEventListener("DOMContentLoaded", function () {
             const placesLeft = document.getElementById("placesLeft");
             const bookedCount = document.getElementById("bookedCount");
             if (placesLeft) {
-              placesLeft.innerText = data.placesLeft;
+              placesLeft.innerText = maxVisitors - (bookedSeatsAmount + data.bookedSeatsCount);  //amount of seats left after the booking (for event type 1 and 2)
             }
             if (bookedCount) {
-              bookedCount.innerText = data.bookedSeatsCount;
+              bookedCount.innerText = bookedSeatsAmount + data.bookedSeatsCount;  //amount of all booked seats after the booking (for event type 3)
             }
           } else {
             if (data.message == "Voit varata enintään 2 paikkaa.") {

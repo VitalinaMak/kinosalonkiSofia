@@ -186,7 +186,7 @@
                                                                         
                                     </div>
                                     <div class="change">
-                                        <a class="button confirm" href="{$baseUrl}/bookEvent.php?id={$eventID}">Avaa pyyntö</a>
+                                        <a class="button confirm" href="{$baseUrl}/USER/bookEvent.php?id={$eventID}">Avaa pyyntö</a>  <!-- not completely correct, change to the admin's bookEvent later -->
                                     </div>
 
                                 </div>
