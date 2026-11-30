@@ -42,10 +42,10 @@
 .reservations {
   flex: 2 1 300px;
   padding: 20px;
+  background-image: var(--blue-tint);
 }
 
 .reservations h1 {
-  color: var(--cinema-whiteish);
   margin: 0;
 }
 
@@ -187,15 +187,15 @@
   display: none;
 }
 
-.button.white {
+/* .button.white {
   background-color: var(--cinema-whiteish);
   color: var(--darkblue);
-}
+} */
 /* DOENST FUKIN WÖRK */
-.button.white:hover {
+/* .button.white:hover {
   background-color: var(--cinema-whiteish);
   color: var(--darkblue);
-}
+} */
 /* ========================================
    SETTINGS SECTION
    ======================================== */
@@ -308,7 +308,7 @@ form input::placeholder {
    RESPONSIVE DESIGN
    ======================================== */
 
-/* @media (max-width: 800px) {
+@media (max-width: 800px) {
   .wrapper {
     flex-direction: column-reverse;
   }
@@ -324,4 +324,4 @@ form input::placeholder {
     height: auto;
     padding-left: 20px;
   }
-} */
+}
