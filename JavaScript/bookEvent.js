@@ -95,19 +95,20 @@ document.addEventListener("DOMContentLoaded", function () {
             if (bookedCount) {
               bookedCount.innerText = bookedSeatsAmount + data.bookedSeatsCount;  //amount of all booked seats after the booking (for event type 3)
             }
+            if (data.message == "Varaus päivitetty!") {
+              document.getElementById("backToAccount").style.display = "block"; // show the button to get back to the account page
+              document.getElementById("backToEvents").innerText =
+                "Kaikki tapahtumat"; //change the text of the button for event list
+              document.getElementById("backToEvents").style.display = "block"; // show the button to get to the event list
+            } else {
+              document.getElementById("backToEvents").style.display = "block"; // show only the button to get back to the event list
+            }
           } else {
             if (data.message == "Voit varata enintään 2 paikkaa.") {
               alert("Voit varata enintään 2 paikkaa.");
             }
           }
-          if (data.message == "Varaus päivitetty!") {
-            document.getElementById("backToAccount").style.display = "block"; // show the button to get back to the account page
-            document.getElementById("backToEvents").innerText =
-              "Kaikki tapahtumat"; //change the text of the button for event list
-            document.getElementById("backToEvents").style.display = "block"; // show the button to get to the event list
-          } else {
-            document.getElementById("backToEvents").style.display = "block"; // show only the button to get back to the event list
-          }
+
         });
     });
 });

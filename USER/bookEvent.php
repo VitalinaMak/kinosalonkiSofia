@@ -40,13 +40,13 @@
 
     /* check if the URL contains information about amount of bookings for that user (it might be passed from the account.php if the user clicked on change button) */
     if (isset($_GET['total'])) {
-        $editMode = true;  //turn on the edit mode
+        if (!$editMode) {$editMode = true;};  //turn on the edit mode, if it's not already on
         /* $userAlreadyBooked = (int)$_GET['total']; */
 
     } 
     /* also check if there any seats booked (only for event type 1) and assign it to a string variable */
     if (isset($_GET['seats'])) {
-        $editMode = true;  //turn on the edit mode
+        if (!$editMode) {$editMode = true;};  //turn on the edit mode, if it's not already on
         $seats = ($_GET['seats']);
     }
     /* retrieve from the database all booked seat numbers */

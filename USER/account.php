@@ -258,7 +258,7 @@
                         </p>                        
                     </div>
                     <div class="change">
-                        <a class="button edit" href="{$baseUrl}/bookEvent.php?id={$row['event_id']}&seats={$seatList}&total={$total}">Muokkaa varaus</a>
+                        <a class="button edit" href="{$baseUrl}/USER/bookEvent.php?id={$row['event_id']}&seats={$seatList}&total={$total}">Muokkaa varaus</a>
                         <a class="button cancel" href="{$baseUrl}/USER/account.php?id={$row['event_id']}">Peruuta varaus</a>
                     </div>
 
