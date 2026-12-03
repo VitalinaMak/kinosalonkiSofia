@@ -143,7 +143,7 @@ function selection(i) {
       }
       return;
     }
-    limitAlertShown = false;
+    limitAlertShown = false;  //don't remove!! Otherwise alert doesn't work properly
 
     /* if everything is OK, add seat's id to array and change it's style to selected */
     selectedSeats.push(i);
@@ -175,7 +175,7 @@ function validateForm() {
 }
 
 /* check if the amount of booked places exeeds allowed number */
-function exceedsLimit(newSeatsCount = 0) {
+function exceedsLimit(newSeatsCount = 0) {  //if no parameter is given, the default value is 0
   return selectedSeats.length + newSeatsCount > 2;
 }
 
