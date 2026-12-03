@@ -95,19 +95,20 @@ document.addEventListener("DOMContentLoaded", function () {
             if (bookedCount) {
               bookedCount.innerText = bookedSeatsAmount + data.bookedSeatsCount;  //amount of all booked seats after the booking (for event type 3)
             }
+            if (data.message == "Varaus päivitetty!") {
+              document.getElementById("backToAccount").style.display = "block"; // show the button to get back to the account page
+              document.getElementById("backToEvents").innerText =
+                "Kaikki tapahtumat"; //change the text of the button for event list
+              document.getElementById("backToEvents").style.display = "block"; // show the button to get to the event list
+            } else {
+              document.getElementById("backToEvents").style.display = "block"; // show only the button to get back to the event list
+            }
           } else {
             if (data.message == "Voit varata enintään 2 paikkaa.") {
               alert("Voit varata enintään 2 paikkaa.");
             }
           }
-          if (data.message == "Varaus päivitetty!") {
-            document.getElementById("backToAccount").style.display = "block"; // show the button to get back to the account page
-            document.getElementById("backToEvents").innerText =
-              "Kaikki tapahtumat"; //change the text of the button for event list
-            document.getElementById("backToEvents").style.display = "block"; // show the button to get to the event list
-          } else {
-            document.getElementById("backToEvents").style.display = "block"; // show only the button to get back to the event list
-          }
+
         });
     });
 });
@@ -142,7 +143,7 @@ function selection(i) {
       }
       return;
     }
-    limitAlertShown = false;
+    limitAlertShown = false;  //don't remove!! Otherwise alert doesn't work properly
 
     /* if everything is OK, add seat's id to array and change it's style to selected */
     selectedSeats.push(i);
@@ -174,7 +175,7 @@ function validateForm() {
 }
 
 /* check if the amount of booked places exeeds allowed number */
-function exceedsLimit(newSeatsCount = 0) {
+function exceedsLimit(newSeatsCount = 0) {  //if no parameter is given, the default value is 0
   return selectedSeats.length + newSeatsCount > 2;
 }
 

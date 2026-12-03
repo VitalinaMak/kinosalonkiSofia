@@ -47,7 +47,7 @@
                     $newHash = password_hash($newPass, PASSWORD_DEFAULT);  //hashed new password from input
                     if ($updateStmt->execute([$newHash, $userID])) {
                         $_SESSION['success_message'] = "Tiedot on päivitetty onnistuneesti";  //save the message into session
-                        header("Location: account.php");  //redirect back to account.php
+                        header("Location: $baseUrl/USER/account.php");  //redirect back to account.php
                     } 
                 } catch (PDOException $e) {
                     echo $e->getMessage();
@@ -76,7 +76,7 @@
                 $updateStmt = $pdo->prepare("UPDATE users SET email=?, username=? WHERE id=?;");  // Prepare and bind parameters to sql-query
                 if ($updateStmt->execute([$email, $username, $userID])) {
                     $_SESSION['success_message'] = "Tiedot on päivitetty onnistuneesti";  //save the message into session
-                    header("Location: account.php");  //redirect back to account.php
+                    header("Location: $baseUrl/USER/account.php");  //redirect back to account.php
                 } 
             } catch (PDOException $e) {
                 $_SESSION['success_message'] = "Virhe: " . $e->getMessage();
