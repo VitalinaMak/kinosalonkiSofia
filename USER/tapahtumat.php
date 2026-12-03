@@ -191,7 +191,7 @@
             if ($search !== '') {
                 $sql .= " WHERE events.event_name ILIKE ?";
                 $params[] = $search;
-                $types .= "s";
+                /* $types .= "s"; */
 
                 /* if filtering by event type, extra options are added to WHERE */
                 if ($eventType !== '') {

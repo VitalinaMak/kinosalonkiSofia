@@ -13,11 +13,12 @@
 
   display: grid;
   min-height: fit-content;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr;
   grid-template-rows: auto;
   grid-template-areas:
-    "todayarea todayarea menuarea"
-    "historyarea historyarea historyarea";
+    "todayarea"
+    "menuarea"
+    "historyarea";
   align-items: stretch;
   gap: 1em;
 }
@@ -75,9 +76,14 @@
             MEDIA QUERIES
 ======================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 1150px) {
   .index_page {
     padding: 1em;
+  }
+}
+
+@media (max-width: 768px) {
+  .index_page {
     grid-template-columns: 1fr;
     min-height: fit-content;
     grid-template-rows: auto;
@@ -89,7 +95,7 @@
 
   .history,
   .menu {
-    min-height: 300px;
+    min-height: fit-content;
     background-size: cover; /**/
     background-position: center; /*fills the entire panel, but may crop some parts of the image.*/
     background-attachment: scroll; /*avoids mobile browser issues caused by 'fixed'*/

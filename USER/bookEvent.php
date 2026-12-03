@@ -40,13 +40,13 @@
 
     /* check if the URL contains information about amount of bookings for that user (it might be passed from the account.php if the user clicked on change button) */
     if (isset($_GET['total'])) {
-        $editMode = true;  //turn on the edit mode
+        if (!$editMode) {$editMode = true;};  //turn on the edit mode, if it's not already on
         /* $userAlreadyBooked = (int)$_GET['total']; */
 
     } 
     /* also check if there any seats booked (only for event type 1) and assign it to a string variable */
     if (isset($_GET['seats'])) {
-        $editMode = true;  //turn on the edit mode
+        if (!$editMode) {$editMode = true;};  //turn on the edit mode, if it's not already on
         $seats = ($_GET['seats']);
     }
     /* retrieve from the database all booked seat numbers */
@@ -72,9 +72,11 @@
 
 <script>
     const editMode = <?= json_encode($editMode) ?>;  //send the edit mode marker to JavaScript
-    const bookedSeats = <?= json_encode($bookings) ?>;  //send the array with booked seats to JavaScript
+    const bookedSeats = <?= json_encode($bookings) ?>;  //send the array with booked seats (booked by others users) to JavaScript
+    let bookedSeatsAmount = Number(<?= json_encode($bookedSeatsAmount) ?>);  //send to JS amount of seats booked by others
     let userAlreadyBooked = Number(<?= json_encode($userAlreadyBooked) ?>);  //send to JS amount of bookings user already did for this event
     const usersSeats = <?= json_encode($usersSeats) ?>;  // //send the array with user's seats to JavaScript
+    let maxVisitors = Number(<?= json_encode($maxVisitors) ?>);  //send the max. amount of visitors for that event to JS
     console.log("usersSeats: ",usersSeats);
     console.log("bookedSeats: ", bookedSeats);
 </script>

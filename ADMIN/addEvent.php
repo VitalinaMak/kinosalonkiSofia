@@ -26,8 +26,7 @@
                         </div>
                         <div class="dropdown"> <!-- Age limit -->
                             <label for="ageLimit-input"></label> 
-                            <select id="ageLimit-input" name="ageLimit">
-                                <option value="Ei luokiteltu">Ei luokiteltu</option>
+                            <select id="ageLimit-input" name="ageLimit" required>
                                 <option value="S">S</option>
                                 <option value="K7">K7</option>
                                 <option value="K12">K12</option>

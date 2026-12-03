@@ -6,25 +6,28 @@
 
 <main class="index_page"> 
   <div class="about menu" style="grid-area: menuarea">
-    <p>Our menu lalala Rich espresso swirled with velvety steamed milk and a touch of house-made vanilla bean syrup. It tastes like a warm blanket on a chilly morning. Dark, decadent chocolate melted into a double shot of espresso, topped with whipped cream and cocoa dust. </p>    
-    <a href="menu.php" class="button">Go to menu page</a>  
+    <p>Haluaisitko jotain herkullista elokuvan katselun lomaan? <a href="menu.php" class="button"> Tutustu menuumme!</a></p>    
+      
   </div>
 
   <div class="about today" style="grid-area: todayarea">
+    
     <!-- PREVIOUS php: -->
+    <div class="day">
       <?php 
-        $date = date('d. F Y');  //gets current date
+        $date = date('d.m.Y');  //gets current date. Old version with a month as a word: $date = date('d. F Y');
+
+        /* attempt to change date language to Finnish. It needs some extensions to be installed in xampp */
+        /* $fmt = new \IntlDateFormatter('it_IT', NULL, NULL);
+        $fmt->setPattern('d MMMM yyyy HH:mm');
+        echo $fmt->format(new \DateTime()); */
+
         echo "<h2> Tapahtumat tänään, $date</h2>";
         $date = date('Y-m-d');   //different date format for using in sql-query
       ?>
-    <div class="day">
-      <!-- 
-        If today then "tapahtuman tänään, DATE", if not then just "DATE"; if the user moved to not-today, a button "go back to today" appears 
-      -->
-
-      <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z"/></svg></span>
-      <h2>11. Lokakuuta 2026</h2>
-      <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z"/></svg></span>
+      <!-- <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z"/></svg></span> -->
+      <!-- <h2>11. Lokakuuta 2026</h2> -->
+      <!-- <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z"/></svg></span> -->
 
     </div>
     
