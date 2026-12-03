@@ -6,6 +6,44 @@
    ADMIN REQUEST CARDS
    ======================================== */
 
+.detailsAD {
+  display: grid;
+  margin: 0 0 20px;
+  border-radius: var(--border-radius);
+  background-color: var(--cinema-whiteish);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+  grid-template-areas:
+    "timeAD"
+    "request"
+    "eventnameAD"
+    "open";
+  padding: 0;
+}
+.detailsAD > p {
+  margin: 0; /* remove default paragraph spacing */
+  padding: 0.5em 1em;
+}
+
+time {
+  font-weight: 600;
+}
+
+.request {
+  font-weight: 650;
+  font-size: 1.2rem;
+}
+.eventnameAD {
+  font-style: italic;
+}
+.eventnameAD span {
+  font-style: normal;
+}
+.open {
+  border-radius: 0 0 10px 10px;
+  width: 100%;
+}
+
+/* ---------------------------- */
 .none-requested {
   margin: 20px 0;
   padding: 20px;
@@ -25,20 +63,6 @@
 .none-requested p a:hover {
   color: var(--cinema-pink);
 }
-/* ---------------------------- */
-
-.requested {
-  margin: 20px 0;
-  /* padding: 20px; */
-  border-radius: var(--border-radius);
-  background-color: var(--cinema-whiteish);
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
-  display: grid;
-  grid-template-areas:
-    "timeAD"
-    "request"
-    "eventnameAD";
-}
 
 /* p.request {
   display: block;
@@ -46,7 +70,7 @@
   font-size: 1.5rem;
   line-height: 1.6;
   margin-bottom: 4px;
-}
+} 
 
 .details-ad {
   display: flex;
@@ -85,9 +109,9 @@
   margin-top: 0;
 } */
 
-.change .button {
+/* .change .button {
   border-radius: 0 0 10px 10px;
-}
+} */
 
 /* ========================================
    RESPONSIVE DESIGN
