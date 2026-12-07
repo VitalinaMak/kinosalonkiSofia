@@ -33,7 +33,7 @@
             <a href="../COMMON/index.php" class="logo-link">
                 <img src="../IMAGES/logot/logo_black.png" alt="logo" class="logo">
             </a>
-            <h2 class="kinosalonkisofia">Kinosalonki Sofia</h2>
+            <!-- <h2 class="kinosalonkisofia">Kinosalonki Sofia</h2> -->
         </div>
         <?= !isset($_SESSION['user_id']) ? "<a href='../COMMON/login.php' class='button'>Kirjaudu sisään</a>" : ($_SESSION['is_admin'] === true ? "<a href='{$baseUrl}/ADMIN/ad_account.php' class='button'>Oma tili</a>" : "<a href='{$baseUrl}/USER/account.php' class='button'>Oma tili</a>") ?>
 

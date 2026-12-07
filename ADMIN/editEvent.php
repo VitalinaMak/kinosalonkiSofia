@@ -26,6 +26,11 @@
         <form action="editEvent.php" method="post"  enctype="multipart/form-data" class="editEvent">
 
             <div class="title-link">
+                <a href="ad_tapahtumat.php"
+                    class="button retractChanges"
+                    onclick="return confirm('Oletko varma, että haluat peruuttaa tekemäsi muutokset?');">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="#1f1f1f"><path d="M7,19V17h7.1q1.57,0 2.74-1T18,13.5T16.84,11T14.1,10H7.8l2.6,2.6L9,14L4,9L9,4l1.4,1.4L7.8,8h6.3q2.43,0 4.16,1.57T20,13.5t-1.74,3.93Q16.53,19 14.1,19H7Z"/></svg>
+                </a>
                 <h1> Edit event</h1>
                 <a href="editEvent.php?id=<?php echo $_GET['id']; ?>&delete=true"
                     class="button-danger"

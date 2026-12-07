@@ -30,6 +30,20 @@ h1 {
   margin: 0;
   flex-basis: 100%; /* Forces the heading to take the full width row */
 }
+a .retractChanges {
+  padding: 0.5em 0.5em;
+}
+
+/* 
+.requested .iconAdress {
+  display: flex;
+  align-items: center;
+}
+.requested .iconAdress svg {
+  flex-shrink: 0;
+  margin-top: 0;
+}
+*/
 
 /* ============================================================
    FORM LAYOUT
