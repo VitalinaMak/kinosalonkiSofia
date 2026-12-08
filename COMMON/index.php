@@ -25,10 +25,6 @@
         echo "<h2> Tapahtumat tänään, $date</h2>";
         $date = date('Y-m-d');   //different date format for using in sql-query
       ?>
-      <!-- <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="M400-80 0-480l400-400 71 71-329 329 329 329-71 71Z"/></svg></span> -->
-      <!-- <h2>11. Lokakuuta 2026</h2> -->
-      <!-- <span><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#1f1f1f"><path d="m321-80-71-71 329-329-329-329 71-71 400 400L321-80Z"/></svg></span> -->
-
     </div>
     
     <div class="eventList">
@@ -44,8 +40,7 @@
       include "../MODULES/events_display.php";  //display events. It uses variables $sql, $params, $hasRows, $row, $bgColor, $typeForColor, $kuvaPath, $placesNumber, $ageLimit, $imageHtml 
       ?>
 
-      <a href="../USER/tapahtumat.php" class="button">Katso kaikki tapahtumat</a>  
-      
+      <!-- <a href="../USER/tapahtumat.php" class="button">Katso kaikki tapahtumat</a>   -->
     </div> 
   </div>
 
